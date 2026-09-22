@@ -455,10 +455,20 @@ AND of "coherent enough" and "oriented within the band".
 `64 x (64*K)` swatches sorted by coverage.
 
 * **In** `image` (IMAGE/MASK/NPARRAY); `colors` INT (default 5); `attempts` INT
-  (8); `seed` INT (0)
+  (8); `seed` INT (0); `mask` MASK (optional)
 * **Out** `quantized` IMAGE, `palette` IMAGE, `values` NPARRAY `(1, K, C)`
 * Uses `KMEANS_PP_CENTERS`. `CV_32F` is asserted by cv2, so the blueprint casts.
 * The palette and `values` are in **coverage order** - most common colour first.
+* `mask` restricts which pixels **train** the clusters: only its non-zero pixels
+  are sampled (`findNonZero` -> `CV Sample Array At Points`). Unconnected means
+  every pixel. `quantized` still covers the whole image - every pixel is mapped
+  to its nearest centre with `cv2.batchDistance` - so pixels outside the mask get
+  the nearest *masked* colour; composite with the mask in the workflow if you
+  only want the region. Coverage order counts masked pixels only.
+* A mask with fewer non-zero pixels than `colors` (or an empty one) makes
+  `cv2.kmeans` raise - there is nothing to cluster.
+* A soft MASK counts any pixel that is still non-zero after the 8-bit conversion
+  as "in"; threshold it first if you want a stricter cut.
 * `seed` seeds cv2's global RNG so the clusters repeat; `attempts` is
   cv2.kmeans' own restart count (higher is more stable, linearly slower).
 * For an IMAGE input the quantized output keeps the same 8-bit range.

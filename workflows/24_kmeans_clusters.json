@@ -552,9 +552,42 @@
       "mode": 0,
       "inputs": [
         {
+          "localized_name": "image",
           "name": "image",
           "type": "IMAGE,MASK,NPARRAY",
           "link": 158
+        },
+        {
+          "localized_name": "colors",
+          "name": "colors",
+          "type": "INT",
+          "widget": {
+            "name": "colors"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "attempts",
+          "name": "attempts",
+          "type": "INT",
+          "widget": {
+            "name": "attempts"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": null
         }
       ],
       "outputs": [
@@ -1322,8 +1355,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 173,
-          "lastLinkId": 185,
+          "lastNodeId": 179,
+          "lastLinkId": 197,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -1335,7 +1368,7 @@
             -343.79298296950236,
             733.6099610985905,
             128,
-            128
+            148
           ]
         },
         "outputNode": {
@@ -1398,6 +1431,19 @@
             "pos": [
               -239.79298296950236,
               817.6099610985905
+            ]
+          },
+          {
+            "id": "12017438-e48b-4a92-8646-2139b9906ff1",
+            "name": "mask",
+            "type": "MASK",
+            "linkIds": [
+              190
+            ],
+            "localized_name": "mask",
+            "pos": [
+              -239.79298296950236,
+              837.6099610985905
             ]
           }
         ],
@@ -1474,7 +1520,9 @@
                 "type": "NPARRAY",
                 "links": [
                   102,
-                  103
+                  103,
+                  186,
+                  187
                 ]
               }
             ],
@@ -1563,7 +1611,7 @@
                 "name": "nparray",
                 "type": "NPARRAY",
                 "links": [
-                  153
+                  195
                 ]
               }
             ],
@@ -1600,7 +1648,7 @@
                 "localized_name": "index",
                 "name": "index",
                 "type": "NPARRAY",
-                "link": 110
+                "link": 197
               }
             ],
             "outputs": [
@@ -1613,7 +1661,7 @@
                 ]
               }
             ],
-            "title": "centers[bestLabels]",
+            "title": "centers[nearest centre]",
             "properties": {
               "Node name for S&R": "CV_TakeByIndex"
             },
@@ -1984,7 +2032,6 @@
                 "name": "bestLabels",
                 "type": "NPARRAY",
                 "links": [
-                  110,
                   117,
                   118
                 ]
@@ -1995,7 +2042,8 @@
                 "type": "NPARRAY",
                 "links": [
                   109,
-                  120
+                  120,
+                  196
                 ]
               }
             ],
@@ -2229,7 +2277,7 @@
                 "localized_name": "value",
                 "name": "value",
                 "type": "*",
-                "link": 153
+                "link": 194
               },
               {
                 "localized_name": "seed",
@@ -2344,6 +2392,400 @@
             ],
             "color": "#432",
             "bgcolor": "#653"
+          },
+          {
+            "id": 174,
+            "type": "CV_CastArray",
+            "pos": [
+              390,
+              680
+            ],
+            "size": [
+              290,
+              108
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY",
+                "link": 186
+              },
+              {
+                "localized_name": "dtype",
+                "name": "dtype",
+                "type": "COMBO",
+                "widget": {
+                  "name": "dtype"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY",
+                "links": [
+                  192
+                ]
+              }
+            ],
+            "title": "image -> float32 (samples inherit it)",
+            "properties": {
+              "Node name for S&R": "CV_CastArray"
+            },
+            "widgets_values": [
+              "float32"
+            ]
+          },
+          {
+            "id": 175,
+            "type": "CV_ConstantLike",
+            "pos": [
+              390,
+              1100
+            ],
+            "size": [
+              290,
+              106
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY,IMAGE,MASK",
+                "link": 187
+              },
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "INT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "channels",
+                "name": "channels",
+                "type": "COMBO",
+                "widget": {
+                  "name": "channels"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY",
+                "links": [
+                  188,
+                  189
+                ]
+              }
+            ],
+            "title": "All-white plate (image-sized)",
+            "properties": {
+              "Node name for S&R": "CV_ConstantLike"
+            },
+            "widgets_values": [
+              255,
+              "grayscale (single channel)"
+            ]
+          },
+          {
+            "id": 176,
+            "type": "cv2_bitwise_and",
+            "pos": [
+              740,
+              1100
+            ],
+            "size": [
+              290,
+              126
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "src1",
+                "name": "src1",
+                "type": "NPARRAY,IMAGE,MASK",
+                "link": 188
+              },
+              {
+                "localized_name": "src2",
+                "name": "src2",
+                "type": "NPARRAY,IMAGE,MASK",
+                "link": 189
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "shape": 7,
+                "type": "NPARRAY,IMAGE,MASK",
+                "link": 190
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "result",
+                "name": "result",
+                "type": "*",
+                "links": [
+                  191
+                ]
+              }
+            ],
+            "title": "Training pixels (no mask = all of them)",
+            "properties": {
+              "Node name for S&R": "cv2_bitwise_and"
+            }
+          },
+          {
+            "id": 177,
+            "type": "cv2_findNonZero",
+            "pos": [
+              1090,
+              1100
+            ],
+            "size": [
+              290,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "src",
+                "name": "src",
+                "type": "NPARRAY",
+                "link": 191
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY",
+                "links": [
+                  193
+                ]
+              }
+            ],
+            "title": "(x, y) of every training pixel",
+            "properties": {
+              "Node name for S&R": "cv2_findNonZero"
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 178,
+            "type": "CV_SampleArrayAtPoints",
+            "pos": [
+              1080.470089131771,
+              658.824548814842
+            ],
+            "size": [
+              320,
+              180
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "nparray",
+                "name": "nparray",
+                "type": "NPARRAY",
+                "link": 192
+              },
+              {
+                "localized_name": "points",
+                "name": "points",
+                "type": "NPARRAY",
+                "link": 193
+              },
+              {
+                "localized_name": "interpolation",
+                "name": "interpolation",
+                "type": "COMBO",
+                "widget": {
+                  "name": "interpolation"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "validity",
+                "name": "validity",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "validity"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "valid_in",
+                "name": "valid_in",
+                "shape": 7,
+                "type": "NPARRAY",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "values",
+                "name": "values",
+                "type": "NPARRAY",
+                "links": [
+                  194
+                ]
+              },
+              {
+                "localized_name": "valid",
+                "name": "valid",
+                "type": "NPARRAY",
+                "links": []
+              },
+              {
+                "localized_name": "count",
+                "name": "count",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "title": "Training colours (N, C)",
+            "properties": {
+              "Node name for S&R": "CV_SampleArrayAtPoints"
+            },
+            "widgets_values": [
+              "nearest",
+              "in bounds and finite"
+            ]
+          },
+          {
+            "id": 179,
+            "type": "cv2_batchDistance",
+            "pos": [
+              1426.2226076059108,
+              797.2892209178228
+            ],
+            "size": [
+              384,
+              250
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "src1",
+                "name": "src1",
+                "type": "NPARRAY",
+                "link": 195
+              },
+              {
+                "localized_name": "src2",
+                "name": "src2",
+                "type": "NPARRAY",
+                "link": 196
+              },
+              {
+                "localized_name": "dtype",
+                "name": "dtype",
+                "type": "COMBO",
+                "widget": {
+                  "name": "dtype"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "normType",
+                "name": "normType",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "normType"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "K",
+                "name": "K",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "K"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "shape": 7,
+                "type": "NPARRAY,IMAGE,MASK",
+                "link": null
+              },
+              {
+                "localized_name": "update",
+                "name": "update",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "update"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "crosscheck",
+                "name": "crosscheck",
+                "shape": 7,
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "crosscheck"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "dist",
+                "name": "dist",
+                "type": "NPARRAY",
+                "links": []
+              },
+              {
+                "localized_name": "nidx",
+                "name": "nidx",
+                "type": "NPARRAY",
+                "links": [
+                  197
+                ]
+              }
+            ],
+            "title": "Every pixel -> nearest centre",
+            "properties": {
+              "Node name for S&R": "cv2_batchDistance"
+            },
+            "widgets_values": [
+              "CV_32F",
+              "NORM_L2",
+              1,
+              0,
+              false
+            ]
           }
         ],
         "groups": [],
@@ -2402,14 +2844,6 @@
             "origin_slot": 2,
             "target_id": 103,
             "target_slot": 0,
-            "type": "NPARRAY"
-          },
-          {
-            "id": 110,
-            "origin_id": 110,
-            "origin_slot": 1,
-            "target_id": 103,
-            "target_slot": 1,
             "type": "NPARRAY"
           },
           {
@@ -2581,14 +3015,6 @@
             "type": "NPARRAY"
           },
           {
-            "id": 153,
-            "origin_id": 102,
-            "origin_slot": 0,
-            "target_id": 115,
-            "target_slot": 0,
-            "type": "NPARRAY"
-          },
-          {
             "id": 154,
             "origin_id": 115,
             "origin_slot": 0,
@@ -2603,6 +3029,102 @@
             "target_id": 115,
             "target_slot": 1,
             "type": "INT"
+          },
+          {
+            "id": 186,
+            "origin_id": 100,
+            "origin_slot": 0,
+            "target_id": 174,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 187,
+            "origin_id": 100,
+            "origin_slot": 0,
+            "target_id": 175,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 188,
+            "origin_id": 175,
+            "origin_slot": 0,
+            "target_id": 176,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 189,
+            "origin_id": 175,
+            "origin_slot": 0,
+            "target_id": 176,
+            "target_slot": 1,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 190,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 176,
+            "target_slot": 2,
+            "type": "MASK"
+          },
+          {
+            "id": 191,
+            "origin_id": 176,
+            "origin_slot": 0,
+            "target_id": 177,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 192,
+            "origin_id": 174,
+            "origin_slot": 0,
+            "target_id": 178,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 193,
+            "origin_id": 177,
+            "origin_slot": 0,
+            "target_id": 178,
+            "target_slot": 1,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 194,
+            "origin_id": 178,
+            "origin_slot": 0,
+            "target_id": 115,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 195,
+            "origin_id": 102,
+            "origin_slot": 0,
+            "target_id": 179,
+            "target_slot": 0,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 196,
+            "origin_id": 110,
+            "origin_slot": 2,
+            "target_id": 179,
+            "target_slot": 1,
+            "type": "NPARRAY"
+          },
+          {
+            "id": 197,
+            "origin_id": 179,
+            "origin_slot": 1,
+            "target_id": 103,
+            "target_slot": 1,
+            "type": "NPARRAY"
           }
         ],
         "extra": {}
